@@ -749,6 +749,7 @@
         transition:opacity var(--d-med) var(--ease);max-width:100%;overflow-wrap:break-word;
       }
       .companion__bubble.fade{opacity:0}
+      .companion__bubble.gone{opacity:0;visibility:hidden;transition:opacity var(--d-med) var(--ease),visibility 0s linear var(--d-med)}
       .companion__stage{position:relative;pointer-events:auto;width:76px;height:96px}
       .companion__svg{width:76px;height:96px;filter:drop-shadow(0 10px 14px rgba(22,33,29,.22));animation:mascotFloat 7s ease-in-out infinite;transform-origin:50% 90%}
       .companion__svg .eye{animation:blink 6s infinite;transform-origin:center;transform-box:fill-box}
@@ -2451,10 +2452,14 @@
           var s = states[name];
           comp.classList.remove('is-quiz', 'is-book');
           if (s.cls) comp.classList.add(s.cls);
-          if (REDUCED) { bubble.textContent = s.text; return; }
+          if (REDUCED) { bubble.textContent = s.text; bubble.classList.remove('gone'); armHide(); return; }
           bubble.classList.add('fade');
           setTimeout(function () { bubble.textContent = s.text; bubble.classList.remove('fade'); }, 320);
+          bubble.classList.remove('gone'); armHide();
         }
+        var hideTimer = null;
+        function armHide(){ clearTimeout(hideTimer); hideTimer = setTimeout(function(){ bubble.classList.add('gone'); }, 7000); }
+        armHide();
         if ('IntersectionObserver' in window) {
           var visible = {};
           var io = new IntersectionObserver(function (entries) {
